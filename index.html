@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Knock Knock</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Dancing+Script:wght@700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --red1: #8b1d2c;
+        --red2: #c72c41;
+        --cream: #fffaf5;
+        --gold: #d4a574;
+        --pink: #f8d7da;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Playfair Display", serif;
+        background: linear-gradient(
+          135deg,
+          #fee4e2 0%,
+          var(--red2) 50%,
+          var(--red1) 100%
+        );
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: absolute;
+        inset: -50%;
+        background:
+          radial-gradient(
+            circle at 20% 30%,
+            rgba(255, 255, 255, 0.2),
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 80% 70%,
+            rgba(255, 255, 255, 0.15),
+            transparent 40%
+          );
+        animation: sparkle 4s ease-in-out infinite alternate;
+      }
+
+      .card {
+        background: rgba(255, 250, 245, 0.95);
+        width: 92%;
+        max-width: 440px;
+        min-height: 500px;
+        padding: 30px 25px;
+        border-radius: 24px;
+        border: 3px solid var(--gold);
+        box-shadow: 0 20px 50px rgba(199, 44, 65, 0.3);
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        animation: fadeInUp 1.2s ease;
+        position: relative;
+      }
+
+      .card::before {
+        content: "🌹";
+        position: absolute;
+        top: -20px;
+        right: -20px;
+        font-size: 80px;
+        opacity: 0.1;
+        animation: floatRose 6s linear infinite;
+      }
+
+      h1 {
+        font-family: "Dancing Script", cursive;
+        color: var(--red1);
+        font-size: 2.5em;
+        margin-bottom: 25px;
+      }
+
+      h2 {
+        color: var(--red1);
+        font-size: 1.9em;
+        margin: 15px 0;
+      }
+
+      .roses {
+        display: flex;
+        justify-content: space-around;
+        width: 100%;
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .rose {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        border: 3px solid var(--gold);
+        background: linear-gradient(135deg, var(--pink), #ffebee);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        animation: gentleFloat 3.5s infinite ease-in-out;
+        transition: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      }
+
+      .rose::after {
+        content: "🌹";
+        font-size: 45px;
+      }
+
+      .rose:hover {
+        transform: scale(1.3) rotate(360deg);
+        box-shadow: 0 15px 35px rgba(212, 165, 116, 0.4);
+      }
+
+      .gif-container {
+        width: 200px;
+        height: 150px;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 2px solid var(--gold);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        margin-bottom: 15px;
+      }
+
+      .gif-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .content {
+        font-size: 20px;
+        font-style: italic;
+        color: var(--red1);
+        margin: 15px 0;
+      }
+
+      .postcard p {
+        font-size: 18px;
+        line-height: 1.7;
+        color: #5a2d2d;
+        padding: 0 10px;
+      }
+
+      hr {
+        border: none;
+        border-top: 2px dashed var(--gold);
+        width: 70%;
+        margin: 15px auto;
+      }
+
+      button {
+        margin-top: 15px;
+        padding: 14px 32px;
+        border-radius: 30px;
+        border: 2px solid var(--gold);
+        background: linear-gradient(135deg, var(--red2), var(--gold));
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.4s;
+        box-shadow: 0 8px 20px rgba(199, 44, 65, 0.3);
+      }
+
+      button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(212, 165, 116, 0.5);
+      }
+
+      .page {
+        display: none;
+      }
+      #main {
+        display: flex;
+      }
+
+      /* Animations */
+      @keyframes sparkle {
+        0%,
+        100% {
+          opacity: 0.8;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+      @keyframes floatRose {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes gentleFloat {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-8px);
+        }
+      }
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- MAIN -->
+    <div class="card page" id="main">
+      <h1>Pick Your Rose</h1>
+      <div class="roses">
+        <div class="rose" onclick="showPage('page3')"></div>
+        <div class="rose" onclick="showPage('page2')"></div>
+        <div class="rose" onclick="showPage('page1')"></div>
+      </div>
+    </div>
+
+    <!-- TRY AGAIN -->
+    <div class="card page" id="page3">
+      <div class="gif-container">
+        <img
+          src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif"
+          alt="Try Again"
+        />
+      </div>
+      <h2>❌ Try Again!</h2>
+      <div class="content">The perfect rose is still waiting 😉</div>
+      <button onclick="goHome()">🌹 Pick Another</button>
+    </div>
+
+    <!-- HAPPY ROSE DAY – FLOWER -->
+    <div class="card page" id="page2">
+      <div class="gif-container">
+        <img
+          src="https://media.giphy.com/media/l4FGpP4lxGGgK5CBW/giphy.gif"
+          alt="Rose Flower"
+        />
+      </div>
+      <h2>Happy Rose Day 🌹</h2>
+      <hr />
+      <div class="postcard">
+        <p>
+          A rose for you,<br /><br />
+          To say thank you for the love, warmth, and happiness you bring into my
+          life.<br /><br />
+          Today is special — just like you 💖
+        </p>
+      </div>
+      <button onclick="goHome()">⬅ Back to Roses</button>
+    </div>
+
+    <!-- I LOVE YOU – ROMANTIC COUPLES -->
+    <div class="card page" id="page1">
+      <div class="gif-container">
+        <img
+          src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif"
+          alt="Romantic Couples"
+        />
+      </div>
+      <h2>I Love You 💋</h2>
+      <div class="content">You & me — always ❤️</div>
+      <button onclick="goHome()">🌹 Back to Roses</button>
+    </div>
+
+    <script>
+      function showPage(id) {
+        document
+          .querySelectorAll(".page")
+          .forEach((p) => (p.style.display = "none"));
+        document.getElementById(id).style.display = "flex";
+      }
+      function goHome() {
+        showPage("main");
+      }
+    </script>
+  </body>
+</html>
